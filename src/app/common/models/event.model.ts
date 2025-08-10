@@ -12,5 +12,5 @@ export interface EventModel {
   primaryImageUrl?: string;
   coverImageUrl?: string;
   imageGalleryUrls?: string[];
-  venue: VenueModel[]
+  venue: VenueModel
 }

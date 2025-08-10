@@ -24,6 +24,16 @@
 
       <div nz-col [nzSpan]="6">
         <nz-form-item>
+          <nz-form-label [nzRequired]="true" nzFor="endDateTime">endDateTime</nz-form-label>
+          <nz-form-control nzErrorTip="endDateTime is required">
+            <nz-date-picker style="width: 100%;" formControlName="endDateTime" nzShowTime
+                            nzFormat="yyyy-MM-dd HH:mm:ss"></nz-date-picker>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div nz-col [nzSpan]="6">
+        <nz-form-item>
           <nz-form-label [nzRequired]="true" nzFor="timezone">timezone</nz-form-label>
           <nz-form-control nzErrorTip="timezone is required">
             <nz-select formControlName="timezone" nzPlaceHolder="select time zone">

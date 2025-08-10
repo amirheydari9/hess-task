@@ -53,6 +53,7 @@ export class EventFormComponent {
       title: [null, Validators.required],
       description: [null],
       startDateTime: [null, Validators.required],
+      endDateTime: [null, Validators.required],
       timezone: [null, Validators.required],
       venue: this.fb.group({
         address1: [null],
@@ -72,6 +73,7 @@ export class EventFormComponent {
     if (this.id) {
       this.isEditMode = true;
       this.eventService.getEvent(this.id).subscribe(event => {
+        console.log(event)
         this.form.patchValue(event)
       });
     }

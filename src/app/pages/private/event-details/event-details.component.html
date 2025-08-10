@@ -1,0 +1,65 @@
+<div class="form-container">
+  <nz-descriptions nzTitle="event details" nzBordered [nzColumn]="1">
+
+    <nz-descriptions-item nzTitle="title">{{ event?.title }}</nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="startDateTime">{{ event?.startDateTime | date:'medium' }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="endDateTime">{{ event?.endDateTime | date:'medium' }}</nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="description">{{ event?.description }}</nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="timezone">
+      {{ event?.timezone }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="place">
+      {{ event?.venue.address1 }}, {{ event?.venue.city }}, {{ event?.venue.state }}, {{ event?.venue.country }}
+      , {{ event?.venue.postalZip }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="contact email">{{ event?.venue.email }}</nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Geographical Coordinates">
+      {{ event?.venue.latitude }}, {{ event?.venue.longitude }}
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="primary iamge">
+      <nz-image
+        *ngIf="event?.primaryImageUrl"
+        [nzSrc]="event?.primaryImageUrl"
+        nzWidth="200"
+        nzHeight="150"
+        nzPreview
+        nzAlt="Primary Image"
+      ></nz-image>
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="cover image">
+      <nz-image
+        *ngIf="event?.coverImageUrl"
+        [nzSrc]="event?.coverImageUrl"
+        nzWidth="200"
+        nzHeight="150"
+        nzPreview
+        nzAlt="Cover Image"
+      ></nz-image>
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="galleis">
+      <nz-image-group>
+        <nz-image
+          *ngFor="let img of event?.imageGalleryUrls"
+          [nzSrc]="img"
+          nzWidth="100"
+          nzHeight="80"
+          nzPreview
+          nzAlt="Gallery Image"
+          style="margin-right: 8px;"
+        ></nz-image>
+      </nz-image-group>
+    </nz-descriptions-item>
+
+  </nz-descriptions>
+
+</div>
+
