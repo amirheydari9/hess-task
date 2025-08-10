@@ -9,7 +9,6 @@ import {EventModel} from '../../common/models/event.model';
 })
 export class EventManagementService {
 
-  private readonly apiUrl = environment.apiUrl;
   httpClient = inject(HttpClient);
   private storageKey = 'events';
 
@@ -83,5 +82,20 @@ export class EventManagementService {
       return throwError(() => new Error('Failed to update event'));
     }
   }
+
+  deleteEvent(id: string): Observable<boolean> {
+    try {
+      const events = this.readEvents();
+      const updatedEvents = events.filter(e => e.id !== id);
+      if (events.length === updatedEvents.length) {
+        return throwError(() => new Error(`Event with id "${id}" not found`));
+      }
+      this.saveEvents(updatedEvents);
+      return of(true);
+    } catch {
+      return throwError(() => new Error('Failed to delete event'));
+    }
+  }
+
 
 }

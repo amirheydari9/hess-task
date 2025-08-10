@@ -1,0 +1,89 @@
+:host {
+  display: block;
+  background-color: #e0f7fa;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.table-header {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.table-header input[nz-input] {
+  max-width: 300px;
+  border-radius: 4px;
+  box-shadow: none;
+  transition: box-shadow 0.3s ease;
+}
+
+.table-header input[nz-input]:focus {
+  box-shadow: 0 0 5px #1890ff;
+  border-color: #1890ff;
+}
+
+.nz-table {
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+}
+
+.nz-table-thead > tr > th {
+  background-color: #fafafa;
+  color: #262626;
+  font-weight: 600;
+  border-bottom: 2px solid #1890ff;
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.nz-table-tbody > tr {
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.3s;
+}
+
+.nz-table-tbody > tr:hover {
+  background-color: #e6f7ff;
+}
+
+.nz-table-tbody > tr > td {
+  padding: 12px 16px;
+  color: #595959;
+}
+
+button[nz-button][nzType="link"] {
+  margin-right: 8px;
+  padding: 0;
+  font-weight: 600;
+  color: #1890ff;
+  transition: color 0.3s ease;
+}
+
+button[nz-button][nzType="link"]:hover {
+  color: #40a9ff;
+}
+
+/* دکمه حذف */
+button[nz-button][nzType="link"][nzDanger] {
+  color: #ff4d4f;
+}
+
+button[nz-button][nzType="link"][nzDanger]:hover {
+  color: #ff7875;
+}
+
+button[nz-button][nzType="primary"] {
+  padding: 0 20px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgb(24 144 255 / 0.2);
+  transition: box-shadow 0.3s ease;
+}
+
+button[nz-button][nzType="primary"]:hover {
+  box-shadow: 0 4px 12px rgb(24 144 255 / 0.3);
+}
+

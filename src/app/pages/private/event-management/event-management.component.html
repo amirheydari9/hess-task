@@ -1,1 +1,52 @@
-<p>event-management works!</p>
+<div class="table-header">
+  <button nz-button nzType="primary" (click)="createEvent()">Create New Event</button>
+  <input
+    nz-input
+    placeholder="Search by event title"
+    [(ngModel)]="searchValue"
+    (ngModelChange)="onSearch()"
+  />
+</div>
+
+<nz-table
+  #sortTable
+  [nzData]="displayEvents"
+  [nzFrontPagination]="false"
+  [nzLoading]="loading"
+  [nzPageSize]="pageSize"
+  [nzTotal]="total"
+  [nzPageIndex]="pageIndex"
+  (nzPageIndexChange)="onPageChange($event)"
+  [nzShowPagination]="true"
+  [nzBordered]="true"
+  nzSize="middle"
+>
+  <thead>
+  <tr>
+    @for (column of listOfColumn; track column) {
+      <th [nzSortFn]="column.compare" [nzSortPriority]="column.priority">
+        {{ column.title }}
+      </th>
+    }
+    <th>Actions</th>
+  </tr>
+  </thead>
+  <tbody>
+    @for (data of sortTable.data; track data) {
+      <tr>
+        <td>{{ data.title }}</td>
+        <td>{{ data.startDateTime | date: 'yyyy-MM-dd HH:mm' }}</td>
+        <td>
+          <button nz-button nzType="link" (click)="editEvent(data)">
+            <span nz-icon nzType="edit" nzTheme="outline"></span>
+          </button>
+          <button nz-button nzType="link" nzDanger (click)="deleteEvent(data)">
+            <span nz-icon nzType="delete" nzTheme="outline"></span>
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</nz-table>
+
+
