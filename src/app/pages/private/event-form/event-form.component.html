@@ -1,1 +1,183 @@
-<p>event-form works!</p>
+<div class="form-container">
+
+  <form nz-form [formGroup]="form" (ngSubmit)="onSubmit()" nzLayout="vertical">
+
+    <div nz-row [nzGutter]="16">
+      <div nz-col [nzSpan]="6">
+        <nz-form-item>
+          <nz-form-label [nzRequired]="true" nzFor="title">title</nz-form-label>
+          <nz-form-control nzErrorTip="title is required">
+            <input nz-input formControlName="title" id="title"/>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div nz-col [nzSpan]="6">
+        <nz-form-item>
+          <nz-form-label [nzRequired]="true" nzFor="dateTime">date and time</nz-form-label>
+          <nz-form-control nzErrorTip="data and time is required">
+            <nz-date-picker style="width: 100%;" formControlName="dateTime" nzShowTime
+                            nzFormat="yyyy-MM-dd HH:mm"></nz-date-picker>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div nz-col [nzSpan]="6">
+        <nz-form-item>
+          <nz-form-label [nzRequired]="true" nzFor="timezone">timezone</nz-form-label>
+          <nz-form-control nzErrorTip="timezone is required">
+            <nz-select formControlName="timezone" nzPlaceHolder="select time zone">
+              <nz-option nzValue="Asia/Tehran" nzLabel="Asia/Tehran"></nz-option>
+              <nz-option nzValue="UTC" nzLabel="UTC"></nz-option>
+              <nz-option nzValue="America/New_York" nzLabel="America/New_York"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div nz-col [nzSpan]="6">
+        <nz-form-item>
+          <nz-form-label>public / private</nz-form-label>
+          <nz-form-control>
+            <nz-switch formControlName="isPublic" [nzCheckedChildren]="'public'"
+                       [nzUnCheckedChildren]="'private'"></nz-switch>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+
+    <fieldset formGroupName="venue" style="margin-top: 0">
+      <legend>venue</legend>
+      <div nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="6">
+          <nz-form-item>
+            <nz-form-label nzFor="country">country</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="country"/>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col [nzSpan]="6">
+          <nz-form-item>
+            <nz-form-label nzFor="state">state</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="state"/>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col [nzSpan]="6">
+          <nz-form-item>
+            <nz-form-label nzFor="city">city</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="city"/>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col [nzSpan]="6">
+          <nz-form-item>
+            <nz-form-label nzFor="postalZip">postalZip</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="postalZip"/>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div nz-row>
+        <div nz-col [nzSpan]="24">
+          <nz-form-item>
+            <nz-form-label nzFor="address1">address</nz-form-label>
+            <nz-form-control>
+              <textarea nz-input formControlName="address1" id="address1" rows="3"></textarea>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="6">
+          <nz-form-item>
+            <nz-form-label nzFor="email">email</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="email"/>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col [nzSpan]="6">
+          <nz-form-item>
+            <nz-form-label nzFor="latitude">latitude</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="latitude"/>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col [nzSpan]="6">
+          <nz-form-item>
+            <nz-form-label nzFor="longitude">longitude</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="longitude"/>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+    </fieldset>
+
+    <div style="margin-top: 20px" nz-row [nzGutter]="16">
+      <div nz-col [nzSpan]="12">
+        <nz-form-item>
+          <nz-form-label nzFor="primaryImage">primary cover</nz-form-label>
+          <nz-form-control>
+            <nz-upload
+              nzListType="picture-card"
+              [nzFileList]="primaryImageFileList"
+              [nzBeforeUpload]="beforeUpload"
+              (nzChange)="onPrimaryImageChange($event)"
+            >
+              <div>
+                <span nz-icon nzType="plus"></span>
+                <div style="margin-top: 8px;">upload</div>
+              </div>
+            </nz-upload>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div nz-col [nzSpan]="12">
+        <nz-form-item>
+          <nz-form-label nzFor="coverImage">cover image</nz-form-label>
+          <nz-form-control>
+            <nz-upload
+              nzListType="picture-card"
+              [nzFileList]="coverImageFileList"
+              [nzBeforeUpload]="beforeUpload"
+              (nzChange)="onCoverImageChange($event)"
+            >
+              <div>
+                <span nz-icon nzType="plus"></span>
+                <div style="margin-top: 8px;">upload</div>
+              </div>
+            </nz-upload>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+
+    <nz-form-item>
+      <nz-form-label nzFor="description">description</nz-form-label>
+      <nz-form-control>
+        <textarea nz-input formControlName="description" id="description" rows="3"></textarea>
+      </nz-form-control>
+    </nz-form-item>
+
+    <div style="margin-top: 20px;">
+      <button style="width: 100%" nz-button nzType="primary" [disabled]="form.invalid">ثبت</button>
+    </div>
+
+  </form>
+</div>

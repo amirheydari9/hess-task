@@ -1,0 +1,66 @@
+:host {
+  display: block;
+  background-color: #e0f7fa;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.form-container {
+  background: #e6f0ff;
+  padding: 24px 32px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+.nz-form-item {
+  margin-bottom: 20px;
+}
+
+.nz-form-label {
+  font-weight: 600;
+  font-size: 16px;
+  color: #222;
+}
+
+fieldset {
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  padding: 20px 16px 16px 16px;
+  margin-top: 24px;
+  background-color: #fff;
+}
+
+legend {
+  font-weight: 700;
+  font-size: 18px;
+  padding: 0 8px;
+  color: #333;
+}
+
+button[nz-button] {
+  min-width: 120px;
+  font-weight: 600;
+}
+
+.nz-upload {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+
+  [nz-col] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .form-container {
+    padding: 16px 20px;
+  }
+  nz-col[nzSpan="6"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 16px;
+  }
+}
