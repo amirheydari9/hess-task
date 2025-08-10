@@ -46,7 +46,7 @@ export class EventManagementComponent {
     {
       title: 'Start Date And Time',
       compare: (a: EventModel, b: EventModel) =>
-        new Date(a.startDateTime).getTime() - new Date(b.startDateTime).getTime(),
+        new Date().getTime() - new Date(b.startDateTime).getTime(),
       priority: 1
     },
   ];
@@ -91,9 +91,7 @@ export class EventManagementComponent {
   }
 
   createEvent(): void {
-
     this.router.navigate(['/p/create-event']);
-
   }
 
   editEvent(event: EventModel): void {
