@@ -11,6 +11,7 @@ import {NzUploadChangeParam, NzUploadComponent, NzUploadFile} from 'ng-zorro-ant
 import {NzSwitchComponent} from 'ng-zorro-antd/switch';
 import {NzButtonComponent} from 'ng-zorro-antd/button';
 import {NzIconDirective} from 'ng-zorro-antd/icon';
+import {NzNotificationService} from 'ng-zorro-antd/notification';
 
 @Component({
   selector: 'app-event-form',
@@ -45,12 +46,13 @@ export class EventFormComponent {
   fb = inject(FormBuilder)
   route = inject(ActivatedRoute)
   eventService = inject(EventManagementService)
+  notification = inject(NzNotificationService)
 
   ngOnInit() {
     this.form = this.fb.group({
       title: [null, Validators.required],
       description: [null],
-      dateTime: [null, Validators.required],
+      startDateTime: [null, Validators.required],
       timezone: [null, Validators.required],
       venue: this.fb.group({
         address1: [null],
@@ -66,22 +68,22 @@ export class EventFormComponent {
       coverImage: [null],
       isPublic: [true]
     });
-    this.id = this.route.snapshot.paramMap.get('id') as string;
+    this.id = this.route.snapshot.paramMap.get('id')
     if (this.id) {
       this.isEditMode = true;
       this.eventService.getEvent(this.id).subscribe(event => {
-        console.log(event);
+        this.form.patchValue(event)
       });
     }
 
   }
 
   beforeUpload = (file: NzUploadFile): boolean => {
-    // جلوگیری از آپلود خودکار
     return false;
   };
 
   onPrimaryImageChange(info: NzUploadChangeParam): void {
+    console.log(info)
     this.primaryImageFileList = info.fileList.slice(-1);
     this.form.patchValue({
       primaryImage: this.primaryImageFileList.length
@@ -100,18 +102,18 @@ export class EventFormComponent {
   }
 
   onSubmit(): void {
-    if (this.form.invalid) {
-      for (const i in this.form.controls) {
-        this.form.controls[i].markAsDirty();
-        this.form.controls[i].updateValueAndValidity();
-      }
-      return;
+    if (this.isEditMode) {
+      this.eventService.updateEvent(this.id, this.form.value).subscribe(event => {
+        console.log(event)
+        this.notification.success('success', 'venue update successfully');
+      })
+    } else {
+      this.eventService.createEvent(this.form.value).subscribe(event => {
+        console.log(event)
+        this.notification.success('success', 'venue create successfully');
+      })
     }
 
-    // اینجا می‌تونی داده‌ها رو به سرور بفرستی
-    console.log(this.form.value);
-
-    // فایل‌ها داخل primaryImage و coverImage هستند (به صورت File)
   }
 
 }

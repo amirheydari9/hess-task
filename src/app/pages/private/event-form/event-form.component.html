@@ -14,9 +14,9 @@
 
       <div nz-col [nzSpan]="6">
         <nz-form-item>
-          <nz-form-label [nzRequired]="true" nzFor="dateTime">startDateTime</nz-form-label>
+          <nz-form-label [nzRequired]="true" nzFor="startDateTime">startDateTime</nz-form-label>
           <nz-form-control nzErrorTip="startDateTime is required">
-            <nz-date-picker style="width: 100%;" formControlName="dateTime" nzShowTime
+            <nz-date-picker style="width: 100%;" formControlName="startDateTime" nzShowTime
                             nzFormat="yyyy-MM-dd HH:mm:ss"></nz-date-picker>
           </nz-form-control>
         </nz-form-item>
@@ -176,7 +176,7 @@
     </nz-form-item>
 
     <div style="margin-top: 20px;">
-      <button style="width: 100%" nz-button nzType="primary" [disabled]="form.invalid">ثبت</button>
+      <button style="width: 100%" nz-button nzType="primary" [disabled]="form.invalid">{{isEditMode ? 'edit' :'create'}}</button>
     </div>
 
   </form>
