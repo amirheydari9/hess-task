@@ -42,7 +42,6 @@ export class EventManagementComponent {
     {
       title: 'Title',
       priority: false,
-      compare: null
     },
     {
       title: 'Start Date And Time',
