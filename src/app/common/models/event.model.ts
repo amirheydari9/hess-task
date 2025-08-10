@@ -1,3 +1,5 @@
+import {VenueModel} from './venue.model';
+
 export interface EventModel {
   id?: string;
   title: string;
@@ -10,4 +12,5 @@ export interface EventModel {
   primaryImageUrl?: string;
   coverImageUrl?: string;
   imageGalleryUrls?: string[];
+  venue: VenueModel[]
 }

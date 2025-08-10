@@ -14,6 +14,14 @@ export const PRIVATE_PAGES_ROUTES: Routes = [
       {
         path: "event-management",
         loadComponent: () => import('./event-management/event-management.component').then(m => m.EventManagementComponent)
+      },
+      {
+        path: "create-event",
+        loadComponent: () => import('./event-form/event-form.component').then(m => m.EventFormComponent)
+      },
+      {
+        path: "edit-event/:id",
+        loadComponent: () => import('./event-form/event-form.component').then(m => m.EventFormComponent)
       }
     ],
   },
