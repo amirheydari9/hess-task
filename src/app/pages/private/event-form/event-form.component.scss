@@ -64,3 +64,18 @@ button[nz-button] {
     margin-bottom: 16px;
   }
 }
+
+.image-preview {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-top: 8px;
+}
+
+.preview-container {
+  display: flex;
+  justify-content: flex-start;
+}
+

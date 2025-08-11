@@ -7,11 +7,13 @@ import {NzDatePickerComponent} from 'ng-zorro-antd/date-picker';
 import {NzColDirective, NzRowDirective} from 'ng-zorro-antd/grid';
 import {NzInputDirective} from 'ng-zorro-antd/input';
 import {NzOptionComponent, NzSelectComponent} from 'ng-zorro-antd/select';
-import {NzUploadChangeParam, NzUploadComponent, NzUploadFile} from 'ng-zorro-antd/upload';
+import {NzUploadComponent, NzUploadFile} from 'ng-zorro-antd/upload';
 import {NzSwitchComponent} from 'ng-zorro-antd/switch';
 import {NzButtonComponent} from 'ng-zorro-antd/button';
 import {NzIconDirective} from 'ng-zorro-antd/icon';
 import {NzNotificationService} from 'ng-zorro-antd/notification';
+import {NgIf} from '@angular/common';
+import {FileUtilService} from '../../../core/services/file-util.service';
 
 @Component({
   selector: 'app-event-form',
@@ -30,7 +32,8 @@ import {NzNotificationService} from 'ng-zorro-antd/notification';
     NzSwitchComponent,
     NzFormDirective,
     NzButtonComponent,
-    NzIconDirective
+    NzIconDirective,
+    NgIf
   ],
   templateUrl: './event-form.component.html',
   styleUrl: './event-form.component.scss'
@@ -47,6 +50,7 @@ export class EventFormComponent {
   route = inject(ActivatedRoute)
   eventService = inject(EventManagementService)
   notification = inject(NzNotificationService)
+  fileUtilService = inject(FileUtilService)
 
   ngOnInit() {
     this.form = this.fb.group({
@@ -56,61 +60,76 @@ export class EventFormComponent {
       endDateTime: [null, Validators.required],
       timezone: [null, Validators.required],
       venue: this.fb.group({
-        address1: [null],
-        city: [null],
-        state: [null],
-        postalZip: [null],
-        country: [null],
-        email: [null, Validators.email],
-        latitude: [null],
-        longitude: [null]
+        address1: [null, Validators.required],
+        city: [null, Validators.required],
+        state: [null, Validators.required],
+        postalZip: [null, Validators.required],
+        country: [null, Validators.required],
+        email: [null, Validators.required, Validators.email],
+        latitude: [null, Validators.required],
+        longitude: [null, Validators.required]
       }),
-      primaryImage: [null],
-      coverImage: [null],
+      primaryImageUrl: [null, Validators.required],
+      coverImageUrl: [null, Validators.required],
       isPublic: [true]
     });
     this.id = this.route.snapshot.paramMap.get('id')
     if (this.id) {
       this.isEditMode = true;
       this.eventService.getEvent(this.id).subscribe(event => {
-        console.log(event)
         this.form.patchValue(event)
       });
     }
 
   }
 
-  beforeUpload = (file: NzUploadFile): boolean => {
+  beforeUploadPrimaryImage = (file: NzUploadFile) => {
+    this.primaryImageFileList = [file];
+    this.fileUtilService.toBase64(file as any)
+      .then(base64 => {
+        this.form.controls['primaryImageUrl'].setValue(base64);
+      })
+      .catch(err => console.error('Error converting to base64', err));
     return false;
   };
 
-  onPrimaryImageChange(info: NzUploadChangeParam): void {
-    console.log(info)
-    this.primaryImageFileList = info.fileList.slice(-1);
-    this.form.patchValue({
-      primaryImage: this.primaryImageFileList.length
-        ? this.primaryImageFileList[0].originFileObj
-        : null,
-    });
-  }
+  removePrimaryFile = () => {
+    this.primaryImageFileList = [];
+    this.form.controls['primaryImageUrl'].setValue(null);
+    return true
+  };
 
-  onCoverImageChange(info: NzUploadChangeParam): void {
-    this.coverImageFileList = info.fileList.slice(-1);
-    this.form.patchValue({
-      coverImage: this.coverImageFileList.length
-        ? this.coverImageFileList[0].originFileObj
-        : null,
-    });
-  }
+  beforeUploadCoverImage = (file: NzUploadFile) => {
+    this.coverImageFileList = [file];
+    this.fileUtilService.toBase64(file as any)
+      .then(base64 => {
+        this.form.controls['coverImageUrl'].setValue(base64);
+      })
+      .catch(err => console.error('Error converting to base64', err));
+    return false;
+  };
+
+  removeCoverFile = () => {
+    this.coverImageFileList = [];
+    this.form.controls['coverImageUrl'].setValue(null);
+    return true
+  };
+
 
   onSubmit(): void {
+    const payload = {
+      ...this.form.value,
+      startDateTime: new Date(this.form.controls['startDateTime'].value).toISOString(),
+      endDateTime: new Date(this.form.controls['endDateTime'].value).toISOString(),
+    }
+
     if (this.isEditMode) {
-      this.eventService.updateEvent(this.id, this.form.value).subscribe(event => {
+      this.eventService.updateEvent(this.id, payload).subscribe(event => {
         console.log(event)
         this.notification.success('success', 'venue update successfully');
       })
     } else {
-      this.eventService.createEvent(this.form.value).subscribe(event => {
+      this.eventService.createEvent(payload).subscribe(event => {
         console.log(event)
         this.notification.success('success', 'venue create successfully');
       })

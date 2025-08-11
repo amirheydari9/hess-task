@@ -139,44 +139,53 @@
     </fieldset>
 
     <div style="margin-top: 20px" nz-row [nzGutter]="16">
-      <div nz-col [nzSpan]="12">
+
+      <div nz-col [nzXs]="24" [nzSm]="12">
         <nz-form-item>
-          <nz-form-label nzFor="primaryImage">primary cover</nz-form-label>
+          <nz-form-label nzFor="primaryImage">Primary Image</nz-form-label>
           <nz-form-control>
             <nz-upload
-              nzListType="picture-card"
+              nzAccept="image/*"
+              [nzBeforeUpload]="beforeUploadPrimaryImage"
               [nzFileList]="primaryImageFileList"
-              [nzBeforeUpload]="beforeUpload"
-              (nzChange)="onPrimaryImageChange($event)"
+              [nzRemove]="removePrimaryFile"
             >
-              <div>
-                <span nz-icon nzType="plus"></span>
-                <div style="margin-top: 8px;">upload</div>
-              </div>
+              <button nz-button type="button">
+                <span nz-icon nzType="upload"></span> Choose file
+              </button>
             </nz-upload>
+
+            <div *ngIf="form.get('primaryImageUrl').value" class="preview-container">
+              <img [src]="form.get('primaryImageUrl').value" alt="Primary Preview" class="image-preview">
+            </div>
           </nz-form-control>
         </nz-form-item>
       </div>
 
-      <div nz-col [nzSpan]="12">
+      <div nz-col [nzXs]="24" [nzSm]="12">
         <nz-form-item>
-          <nz-form-label nzFor="coverImage">cover image</nz-form-label>
+          <nz-form-label nzFor="coverImage">Cover Image</nz-form-label>
           <nz-form-control>
             <nz-upload
-              nzListType="picture-card"
+              nzAccept="image/*"
+              [nzBeforeUpload]="beforeUploadCoverImage"
               [nzFileList]="coverImageFileList"
-              [nzBeforeUpload]="beforeUpload"
-              (nzChange)="onCoverImageChange($event)"
+              [nzRemove]="removeCoverFile"
             >
-              <div>
-                <span nz-icon nzType="plus"></span>
-                <div style="margin-top: 8px;">upload</div>
-              </div>
+              <button nz-button type="button">
+                <span nz-icon nzType="upload"></span> Choose file
+              </button>
             </nz-upload>
+
+            <div *ngIf="form.get('coverImageUrl').value" class="preview-container">
+              <img [src]="form.get('coverImageUrl').value" alt="Cover Preview" class="image-preview">
+            </div>
           </nz-form-control>
         </nz-form-item>
       </div>
+
     </div>
+
 
     <nz-form-item>
       <nz-form-label nzFor="description">description</nz-form-label>
@@ -186,7 +195,9 @@
     </nz-form-item>
 
     <div style="margin-top: 20px;">
-      <button style="width: 100%" nz-button nzType="primary" [disabled]="form.invalid">{{isEditMode ? 'edit' :'create'}}</button>
+      <button style="width: 100%" nz-button nzType="primary"
+              [disabled]="form.invalid">{{ isEditMode ? 'edit' : 'create' }}
+      </button>
     </div>
 
   </form>
