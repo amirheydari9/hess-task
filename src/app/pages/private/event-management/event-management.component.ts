@@ -61,6 +61,10 @@ export class EventManagementComponent {
       this.eventManagementService.getEvents().subscribe(events => {
         this.events = events
         this.total = this.events.length;
+        const maxPage = Math.ceil(this.total / this.pageSize);
+        if (this.pageIndex > maxPage) {
+          this.pageIndex = maxPage || 1;
+        }
         this.filterAndPage();
         this.loading = false;
       })
