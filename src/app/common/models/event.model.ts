@@ -12,5 +12,6 @@ export interface EventModel {
   primaryImageUrl?: string;
   coverImageUrl?: string;
   imageGalleryUrls?: string[];
+  isPublic: boolean;
   venue: VenueModel
 }

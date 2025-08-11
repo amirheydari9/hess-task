@@ -29,10 +29,17 @@ export class EventManagementService {
     const raw = localStorage.getItem(this.storageKey);
     const events: EventModel[] = raw ? JSON.parse(raw) : [];
     if (events.length > 0) {
-      return of(events);
+      const eventsWithIsPublic = events.map(event => ({
+        ...event,
+        isPublic: event.isPublic ?? true
+      }));
+      return of(eventsWithIsPublic);
     } else {
       return this.httpClient.get<{ events: EventModel[] }>('https://hessadnani.com/api/mock.json').pipe(
-        map(res => res.events || []),
+        map(res => (res.events || []).map(event => ({
+          ...event,
+          isPublic: event.isPublic ?? true
+        }))),
         tap(fetchedEvents => {
           localStorage.setItem(this.storageKey, JSON.stringify(fetchedEvents));
         }),
@@ -40,6 +47,7 @@ export class EventManagementService {
       );
     }
   }
+
 
   getEvent(id: string): Observable<EventModel> {
     try {
