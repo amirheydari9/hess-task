@@ -98,6 +98,10 @@ export class EventManagementComponent {
     this.router.navigate(['/p/edit-event', event.id]);
   }
 
+  viewDetails(event: EventModel): void {
+    this.router.navigate(['/p/event-details', event.id]);
+  }
+
   deleteEvent(event: EventModel): void {
     this.eventManagementService.deleteEvent(event.id).subscribe(() => {
       this.notification.success('success', 'event delete successfully');

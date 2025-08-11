@@ -37,6 +37,9 @@
         <td>{{ data.title }}</td>
         <td>{{ data.startDateTime | date: 'yyyy-MM-dd HH:mm' }}</td>
         <td>
+          <button nz-button nzType="link" (click)="viewDetails(data)">
+            <span nz-icon nzType="eye" nzTheme="outline"></span>
+          </button>
           <button nz-button nzType="link" (click)="editEvent(data)">
             <span nz-icon nzType="edit" nzTheme="outline"></span>
           </button>
