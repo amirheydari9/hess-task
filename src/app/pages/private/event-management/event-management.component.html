@@ -24,7 +24,11 @@
   <thead>
   <tr>
     @for (column of listOfColumn; track column) {
-      <th [nzSortFn]="column.compare" [nzSortPriority]="column.priority">
+      <th
+        [nzSortFn]="column.compare"
+        [nzSortPriority]="column.priority"
+        [nzFilters]="column.listOfFilter"
+        [nzFilterFn]="column.filterFn">
         {{ column.title }}
       </th>
     }
@@ -36,6 +40,7 @@
       <tr>
         <td>{{ data.title }}</td>
         <td>{{ data.startDateTime | date: 'yyyy-MM-dd HH:mm' }}</td>
+        <td>{{ data.isPublic }}</td>
         <td>
           <button nz-button nzType="link" (click)="viewDetails(data)">
             <span nz-icon nzType="eye" nzTheme="outline"></span>

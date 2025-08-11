@@ -49,6 +49,15 @@ export class EventManagementComponent {
         new Date().getTime() - new Date(b.startDateTime).getTime(),
       priority: 1
     },
+    {
+      title: 'Is Public',
+      filterable: true,
+      listOfFilter: [
+        {text: 'true', value: true},
+        {text: 'false', value: false}
+      ],
+      filterFn: (list: boolean[], item: EventModel) => list.some(name => item.isPublic === name)
+    }
   ];
 
   ngOnInit(): void {
