@@ -25,7 +25,6 @@
 
     <nz-descriptions-item nzTitle="primary iamge">
       <nz-image
-        *ngIf="event?.primaryImageUrl"
         [nzSrc]="event?.primaryImageUrl"
         nzWidth="200"
         nzHeight="150"
@@ -43,20 +42,6 @@
         nzPreview
         nzAlt="Cover Image"
       ></nz-image>
-    </nz-descriptions-item>
-
-    <nz-descriptions-item nzTitle="galleis">
-      <nz-image-group>
-        <nz-image
-          *ngFor="let img of event?.imageGalleryUrls"
-          [nzSrc]="img"
-          nzWidth="100"
-          nzHeight="80"
-          nzPreview
-          nzAlt="Gallery Image"
-          style="margin-right: 8px;"
-        ></nz-image>
-      </nz-image-group>
     </nz-descriptions-item>
 
   </nz-descriptions>
