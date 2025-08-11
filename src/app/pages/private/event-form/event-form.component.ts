@@ -12,7 +12,6 @@ import {NzSwitchComponent} from 'ng-zorro-antd/switch';
 import {NzButtonComponent} from 'ng-zorro-antd/button';
 import {NzIconDirective} from 'ng-zorro-antd/icon';
 import {NzNotificationService} from 'ng-zorro-antd/notification';
-import {NgIf} from '@angular/common';
 import {FileUtilService} from '../../../core/services/file-util.service';
 import {NzInputNumberComponent} from 'ng-zorro-antd/input-number';
 
@@ -34,7 +33,6 @@ import {NzInputNumberComponent} from 'ng-zorro-antd/input-number';
     NzFormDirective,
     NzButtonComponent,
     NzIconDirective,
-    NgIf,
     NzInputNumberComponent
   ],
   templateUrl: './event-form.component.html',
