@@ -1,6 +1,6 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, ViewChild} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {FormBuilder, FormGroup, FormGroupDirective, ReactiveFormsModule, Validators} from '@angular/forms';
 import {EventManagementService} from '../../../core/services/event-management.service';
 import {NzFormControlComponent, NzFormDirective, NzFormItemComponent, NzFormLabelComponent} from 'ng-zorro-antd/form';
 import {NzDatePickerComponent} from 'ng-zorro-antd/date-picker';
@@ -53,6 +53,9 @@ export class EventFormComponent {
   eventService = inject(EventManagementService)
   notification = inject(NzNotificationService)
   fileUtilService = inject(FileUtilService)
+
+  @ViewChild(FormGroupDirective) formGroupDirective!: FormGroupDirective;
+
 
   ngOnInit() {
     this.form = this.fb.group({
@@ -133,6 +136,10 @@ export class EventFormComponent {
     } else {
       this.eventService.createEvent(payload).subscribe(event => {
         console.log(event)
+        this.formGroupDirective.resetForm({
+          isPublic: true
+        });
+        console.log(this.form.value)
         this.notification.success('success', 'venue create successfully');
       })
     }
