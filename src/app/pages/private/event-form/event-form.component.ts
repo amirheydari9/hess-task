@@ -130,16 +130,15 @@ export class EventFormComponent {
 
     if (this.isEditMode) {
       this.eventService.updateEvent(this.id, payload).subscribe(event => {
-        console.log(event)
         this.notification.success('success', 'venue update successfully');
       })
     } else {
       this.eventService.createEvent(payload).subscribe(event => {
-        console.log(event)
         this.formGroupDirective.resetForm({
           isPublic: true
         });
-        console.log(this.form.value)
+        this.primaryImageFileList = [];
+        this.coverImageFileList = [];
         this.notification.success('success', 'venue create successfully');
       })
     }
