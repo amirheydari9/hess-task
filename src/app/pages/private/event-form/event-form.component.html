@@ -16,7 +16,8 @@
         <nz-form-item>
           <nz-form-label [nzRequired]="true" nzFor="startDateTime">startDateTime</nz-form-label>
           <nz-form-control nzErrorTip="startDateTime is required">
-            <nz-date-picker style="width: 100%;" formControlName="startDateTime" nzShowTime
+            <nz-date-picker style="width: 100%;" formControlName="startDateTime"
+                            nzShowTime nzInputReadOnly
                             nzFormat="yyyy-MM-dd HH:mm:ss"></nz-date-picker>
           </nz-form-control>
         </nz-form-item>
@@ -27,6 +28,7 @@
           <nz-form-label [nzRequired]="true" nzFor="endDateTime">endDateTime</nz-form-label>
           <nz-form-control nzErrorTip="endDateTime is required">
             <nz-date-picker style="width: 100%;" formControlName="endDateTime" nzShowTime
+                            nzInputReadOnly
                             nzFormat="yyyy-MM-dd HH:mm:ss"></nz-date-picker>
           </nz-form-control>
         </nz-form-item>
@@ -121,7 +123,7 @@
           <nz-form-item>
             <nz-form-label nzFor="latitude">latitude</nz-form-label>
             <nz-form-control>
-              <input nz-input formControlName="latitude"/>
+              <nz-input-number style="width: 100%" formControlName="latitude"/>
             </nz-form-control>
           </nz-form-item>
         </div>
@@ -130,7 +132,7 @@
           <nz-form-item>
             <nz-form-label nzFor="longitude">longitude</nz-form-label>
             <nz-form-control>
-              <input nz-input formControlName="longitude"/>
+              <nz-input-number style="width: 100%" formControlName="longitude"/>
             </nz-form-control>
           </nz-form-item>
         </div>

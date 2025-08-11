@@ -14,6 +14,7 @@ import {NzIconDirective} from 'ng-zorro-antd/icon';
 import {NzNotificationService} from 'ng-zorro-antd/notification';
 import {NgIf} from '@angular/common';
 import {FileUtilService} from '../../../core/services/file-util.service';
+import {NzInputNumberComponent} from 'ng-zorro-antd/input-number';
 
 @Component({
   selector: 'app-event-form',
@@ -33,7 +34,8 @@ import {FileUtilService} from '../../../core/services/file-util.service';
     NzFormDirective,
     NzButtonComponent,
     NzIconDirective,
-    NgIf
+    NgIf,
+    NzInputNumberComponent
   ],
   templateUrl: './event-form.component.html',
   styleUrl: './event-form.component.scss'
@@ -65,7 +67,7 @@ export class EventFormComponent {
         state: [null, Validators.required],
         postalZip: [null, Validators.required],
         country: [null, Validators.required],
-        email: [null, Validators.required, Validators.email],
+        email: [null, [Validators.required, Validators.email]],
         latitude: [null, Validators.required],
         longitude: [null, Validators.required]
       }),
