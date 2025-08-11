@@ -1,5 +1,5 @@
 .form-container {
-  background: #e6f0ff;
+  background: white;
   padding: 24px 32px;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
@@ -72,3 +72,8 @@ button[nz-button] {
   justify-content: flex-start;
 }
 
+.venue-title {
+  margin-bottom: 16px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 8px;
+}

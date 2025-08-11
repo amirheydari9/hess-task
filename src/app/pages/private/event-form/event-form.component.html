@@ -58,8 +58,56 @@
       </div>
     </div>
 
-    <fieldset formGroupName="venue" style="margin-top: 0">
-      <legend>venue</legend>
+    <div  nz-row [nzGutter]="16">
+
+      <div nz-col [nzXs]="24" [nzSm]="12">
+        <nz-form-item>
+          <nz-form-label nzFor="primaryImage">Primary Image</nz-form-label>
+          <nz-form-control>
+            <nz-upload
+              nzAccept="image/*"
+              [nzBeforeUpload]="beforeUploadPrimaryImage"
+              [nzFileList]="primaryImageFileList"
+              [nzRemove]="removePrimaryFile"
+            >
+              <button nz-button type="button">
+                <span nz-icon nzType="upload"></span> Choose file
+              </button>
+            </nz-upload>
+
+            <div *ngIf="form.get('primaryImageUrl').value" class="preview-container">
+              <img [src]="form.get('primaryImageUrl').value" alt="Primary Preview" class="image-preview">
+            </div>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div nz-col [nzXs]="24" [nzSm]="12">
+        <nz-form-item>
+          <nz-form-label nzFor="coverImage">Cover Image</nz-form-label>
+          <nz-form-control>
+            <nz-upload
+              nzAccept="image/*"
+              [nzBeforeUpload]="beforeUploadCoverImage"
+              [nzFileList]="coverImageFileList"
+              [nzRemove]="removeCoverFile"
+            >
+              <button nz-button type="button">
+                <span nz-icon nzType="upload"></span> Choose file
+              </button>
+            </nz-upload>
+
+            <div *ngIf="form.get('coverImageUrl').value" class="preview-container">
+              <img [src]="form.get('coverImageUrl').value" alt="Cover Preview" class="image-preview">
+            </div>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+    </div>
+
+    <div formGroupName="venue">
+      <h3 class="venue-title">Venue</h3>
       <div nz-row [nzGutter]="16">
         <div nz-col [nzSpan]="6">
           <nz-form-item>
@@ -149,56 +197,7 @@
         </div>
       </div>
 
-    </fieldset>
-
-    <div style="margin-top: 20px" nz-row [nzGutter]="16">
-
-      <div nz-col [nzXs]="24" [nzSm]="12">
-        <nz-form-item>
-          <nz-form-label nzFor="primaryImage">Primary Image</nz-form-label>
-          <nz-form-control>
-            <nz-upload
-              nzAccept="image/*"
-              [nzBeforeUpload]="beforeUploadPrimaryImage"
-              [nzFileList]="primaryImageFileList"
-              [nzRemove]="removePrimaryFile"
-            >
-              <button nz-button type="button">
-                <span nz-icon nzType="upload"></span> Choose file
-              </button>
-            </nz-upload>
-
-            <div *ngIf="form.get('primaryImageUrl').value" class="preview-container">
-              <img [src]="form.get('primaryImageUrl').value" alt="Primary Preview" class="image-preview">
-            </div>
-          </nz-form-control>
-        </nz-form-item>
-      </div>
-
-      <div nz-col [nzXs]="24" [nzSm]="12">
-        <nz-form-item>
-          <nz-form-label nzFor="coverImage">Cover Image</nz-form-label>
-          <nz-form-control>
-            <nz-upload
-              nzAccept="image/*"
-              [nzBeforeUpload]="beforeUploadCoverImage"
-              [nzFileList]="coverImageFileList"
-              [nzRemove]="removeCoverFile"
-            >
-              <button nz-button type="button">
-                <span nz-icon nzType="upload"></span> Choose file
-              </button>
-            </nz-upload>
-
-            <div *ngIf="form.get('coverImageUrl').value" class="preview-container">
-              <img [src]="form.get('coverImageUrl').value" alt="Cover Preview" class="image-preview">
-            </div>
-          </nz-form-control>
-        </nz-form-item>
-      </div>
-
     </div>
-
 
     <nz-form-item>
       <nz-form-label nzFor="description">description</nz-form-label>
