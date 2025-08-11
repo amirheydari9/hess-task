@@ -79,11 +79,8 @@ export class EventFormComponent {
     this.id = this.route.snapshot.paramMap.get('id')
     if (this.id) {
       this.isEditMode = true;
-      this.eventService.getEvent(this.id).subscribe(event => {
-        this.form.patchValue(event)
-      });
+      this.eventService.getEvent(this.id).subscribe(event => this.form.patchValue(event))
     }
-
   }
 
   beforeUploadPrimaryImage = (file: NzUploadFile) => {
