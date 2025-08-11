@@ -1,7 +1,7 @@
 import {Component, inject, ViewChild} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {FormBuilder, FormGroup, FormGroupDirective, ReactiveFormsModule, Validators} from '@angular/forms';
-import {EventManagementService} from '../../../core/services/event-management.service';
+import {EventManagementService} from '../../../common/services/event-management.service';
 import {NzFormControlComponent, NzFormDirective, NzFormItemComponent, NzFormLabelComponent} from 'ng-zorro-antd/form';
 import {NzDatePickerComponent} from 'ng-zorro-antd/date-picker';
 import {NzColDirective, NzRowDirective} from 'ng-zorro-antd/grid';

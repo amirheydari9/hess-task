@@ -2,7 +2,7 @@ import {Component, inject} from '@angular/core';
 import {NzDescriptionsComponent, NzDescriptionsItemComponent} from 'ng-zorro-antd/descriptions';
 import {NzImageModule} from 'ng-zorro-antd/image';
 import {DatePipe, NgIf} from '@angular/common';
-import {EventManagementService} from '../../../core/services/event-management.service';
+import {EventManagementService} from '../../../common/services/event-management.service';
 import {ActivatedRoute} from '@angular/router';
 import {EventModel} from '../../../common/models/event.model';
 import {NzImageViewComponent} from 'ng-zorro-antd/experimental/image';

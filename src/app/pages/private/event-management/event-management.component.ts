@@ -1,5 +1,5 @@
 import {Component, inject} from '@angular/core';
-import {EventManagementService} from '../../../core/services/event-management.service';
+import {EventManagementService} from '../../../common/services/event-management.service';
 import {EventModel} from '../../../common/models/event.model';
 import {NzTableModule, NzThAddOnComponent} from 'ng-zorro-antd/table';
 import {FormsModule} from '@angular/forms';
